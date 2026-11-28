@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face {
+    font-family: 'Mukta';
+    src: url('/fonts/Mukta-Regular.ttf') format('truetype');
+  }
+  .mukta { font-family: 'Mukta', sans-serif; font-size: 28px; margin: 10px 0; }
+  .system { font-family: sans-serif; font-size: 28px; margin: 10px 0; }
+</style>
+</head>
+<body style="padding: 20px;">
+  <h3>Testing in Mukta:</h3>
+  <div class="mukta">1. Direct U+0972: ॲ -> व्हॉट्सॲप</div>
+  <div class="mukta">2. Decomposed U+0905 + U+0945: अॅ -> व्हॉट्सअॅप</div>
+  <div class="mukta">3. Direct ॲ: ॲडव्हान्स (ॲडव्हान्स)</div>
+  <div class="mukta">4. Decomposed: अॅडव्हान्स (अॅडव्हान्स)</div>
+
+  <h3>Testing in Nirmala UI / Arial / Sans-serif:</h3>
+  <div class="system">1. Direct U+0972: ॲ -> व्हॉट्सॲप</div>
+  <div class="system">2. Decomposed U+0905 + U+0945: अॅ -> व्हॉट्सअॅप</div>
+</body>
+</html>

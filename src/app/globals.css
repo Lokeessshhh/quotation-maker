@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* ----------------------------------------------------
+   SELF-HOSTED FONTS (Poppins 400, 500, 700 + Mukta)
+   ---------------------------------------------------- */
+
+/* Poppins Latin */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Poppins Devanagari (Includes U+0972 ॲ and U+20B9 ₹) */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/poppins-devanagari-400-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/poppins-devanagari-500-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/poppins-devanagari-700-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B09;
+}
+
+/* Mukta Fallback for Devanagari */
+@font-face {
+  font-family: 'Mukta';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Mukta-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Mukta';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Mukta-Bold.ttf') format('truetype');
+}
+
+/* ----------------------------------------------------
+   DESIGN TOKENS & TAILWIND V4 THEME
+   ---------------------------------------------------- */
+@theme {
+  --color-bg: #F5EEE3;
+  --color-surface: #FFFAF2;
+  --color-surface-2: #EDE3D3;
+  --color-border: #DDD0BC;
+  --color-border-warm: #DDD0BC;
+
+  --color-ink: #2A2018;
+  --color-ink-muted: #6B5B4B;
+
+  --color-primary: #BC4B22;
+  --color-primary-hover: #A83E17;
+  --color-primary-active: #8F3311;
+  --color-primary-ink: #FFFFFF;
+
+  --color-money: #1B6B43;
+  --color-money-bg: #E7F3EC;
+
+  --color-warning-text: #8D5305;
+  --color-warning-bg: #FBEBC8;
+  --color-warning-border: #E8D3A7;
+
+  --color-danger-text: #B3261E;
+  --color-danger-bg: #FBE1DE;
+  --color-danger-border: #F3C3BE;
+
+  --font-sans: 'Poppins', 'Mukta', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-card: 22px;
+  --radius-pill: 9999px;
+
+  --shadow-warm-sm: 0 1px 3px 0 rgba(42, 32, 24, 0.05);
+  --shadow-warm: 0 4px 14px -2px rgba(42, 32, 24, 0.08), 0 2px 6px -1px rgba(42, 32, 24, 0.04);
+  --shadow-warm-lg: 0 10px 25px -4px rgba(42, 32, 24, 0.12), 0 4px 10px -2px rgba(42, 32, 24, 0.06);
+}
+
+:root {
+  color-scheme: light;
+  --bg: #F5EEE3;
+  --surface: #FFFAF2;
+  --surface-2: #EDE3D3;
+  --border: #DDD0BC;
+  --ink: #2A2018;
+  --ink-muted: #6B5B4B;
+  --primary: #BC4B22;
+  --primary-ink: #FFFFFF;
+  --money: #1B6B43;
+}
+
+body {
+  background: #F5EEE3;
+  color: #2A2018;
+  font-family: 'Poppins', 'Mukta', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Tabular numerals for monetary precision */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gen Z Chunky Press Animation */
+.pressable-btn {
+  transition: transform 120ms cubic-bezier(0.4, 0, 0.2, 1), background-color 120ms ease;
+}
+.pressable-btn:active {
+  transform: scale(0.97);
+}
+
+/* Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
