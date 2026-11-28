@@ -200,6 +200,8 @@
     "quote_prefix": "Quote Prefix",
     "terms_section": "Default Niyam aur Shartein",
     "add_term": "Naya Niyam Jodein",
+    "no_terms_desc": "Koi terms set nahi hain. Jab tak yahan nahi jodenge, quotation me koi term nahi aayegi.",
+    "term_placeholder": "Jaise: Kaam shuru hone se pehle 50% advance",
     "save_profile": "Profile Save Karein",
     "pdf_header_section": "PDF Header & Color",
     "header_template": "Header Template",

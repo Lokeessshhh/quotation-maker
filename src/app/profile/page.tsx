@@ -77,7 +77,7 @@ export default function ProfilePage() {
   const handleAddTerm = () => {
     setFormData((prev) => ({
       ...prev,
-      defaultTerms: [...prev.defaultTerms, t('profile.new_term_default')],
+      defaultTerms: [...prev.defaultTerms, ''],
     }));
   };
 
@@ -421,22 +421,27 @@ export default function ProfilePage() {
                       + {t('profile.add_term')}
                     </button>
                   </div>
-                  <div className="space-y-2">
-                    {formData.defaultTerms.map((term, index) => (
-                      <div key={index} className="flex items-center gap-2">
-                        <span className="text-xs text-ink-muted font-bold w-4">{index + 1}.</span>
-                        <input
-                          type="text"
-                          value={term}
-                          onChange={(e) => handleUpdateTerm(index, e.target.value)}
-                          className="flex-1 text-xs bg-surface-2 border border-border-warm rounded-xl p-2 text-ink min-h-[40px]"
-                        />
-                        <button type="button" onClick={() => handleRemoveTerm(index)} className="text-ink-muted hover:text-danger-text p-1">
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
+                  {formData.defaultTerms.length === 0 ? (
+                    <p className="text-xs text-ink-muted italic py-1">{t('profile.no_terms_desc')}</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {formData.defaultTerms.map((term, index) => (
+                        <div key={index} className="flex items-center gap-2">
+                          <span className="text-xs text-ink-muted font-bold w-4">{index + 1}.</span>
+                          <input
+                            type="text"
+                            value={term}
+                            placeholder={t('profile.term_placeholder')}
+                            onChange={(e) => handleUpdateTerm(index, e.target.value)}
+                            className="flex-1 text-xs bg-surface-2 border border-border-warm rounded-xl p-2 text-ink min-h-[40px]"
+                          />
+                          <button type="button" onClick={() => handleRemoveTerm(index)} className="text-ink-muted hover:text-danger-text p-1">
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

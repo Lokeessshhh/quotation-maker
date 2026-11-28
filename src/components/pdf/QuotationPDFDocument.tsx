@@ -8,7 +8,6 @@ import hinglish from '../../i18n/hinglish.json';
 import hi from '../../i18n/hi.json';
 import mr from '../../i18n/mr.json';
 
-import { DEFAULT_TERMS_BY_LANG } from '../../store/useProfileStore';
 import { getHeaderRenderData } from '../../lib/pdfHeaderConfig';
 import { PDFHeaderRenderer } from './PDFHeaderRenderer';
 
@@ -286,13 +285,10 @@ export const QuotationPDFDocument = ({ quote, profile, upiQrDataUrl, lang = 'en'
 
   const formattedCreatedDate = formatDDMMYYYY(quote.createdAt);
 
-  const allDefaultTerms = Object.values(DEFAULT_TERMS_BY_LANG).flat();
-  const isDefaultTermsList = !quote.termsAndConditions || quote.termsAndConditions.length === 0 ||
-    quote.termsAndConditions.every((t) => allDefaultTerms.includes(t));
-
-  const resolvedTerms = isDefaultTermsList
-    ? (DEFAULT_TERMS_BY_LANG[lang] || DEFAULT_TERMS_BY_LANG.en)
-    : quote.termsAndConditions;
+  // Terms & Conditions: only render if explicitly set on quotation
+  const resolvedTerms = (quote.termsAndConditions && quote.termsAndConditions.length > 0)
+    ? quote.termsAndConditions
+    : [];
 
   const headerData = getHeaderRenderData(profile, quote, labels.phone);
 
@@ -450,13 +446,15 @@ export const QuotationPDFDocument = ({ quote, profile, upiQrDataUrl, lang = 'en'
                 )
               )
             : null,
-          React.createElement(
-            View,
-            { style: styles.termsBox },
-            React.createElement(Text, { style: styles.paymentTitle }, labels.terms_title),
-            // Display terms matching language or contractor custom terms
-            resolvedTerms.map((t, idx) => React.createElement(Text, { key: idx, style: styles.metaText }, `• ${sanitizeDevanagariForPDF(t)}`))
-          )
+          resolvedTerms.length > 0
+            ? React.createElement(
+                View,
+                { style: styles.termsBox },
+                React.createElement(Text, { style: styles.paymentTitle }, labels.terms_title),
+                // Display contractor custom terms
+                resolvedTerms.map((t, idx) => React.createElement(Text, { key: idx, style: styles.metaText }, `• ${sanitizeDevanagariForPDF(t)}`))
+              )
+            : null
         ),
 
         // Right: Totals

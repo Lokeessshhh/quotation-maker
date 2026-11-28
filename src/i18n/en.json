@@ -200,6 +200,8 @@
     "quote_prefix": "Quote Prefix",
     "terms_section": "Default Terms & Conditions",
     "add_term": "Add Term",
+    "no_terms_desc": "No terms added. Quotes will have no terms unless added here.",
+    "term_placeholder": "e.g. 50% advance before work begins",
     "save_profile": "Save Business Profile",
     "pdf_header_section": "PDF Header & Color",
     "header_template": "Header Template",

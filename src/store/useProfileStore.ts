@@ -50,7 +50,7 @@ export const DEFAULT_BUSINESS_PROFILE: BusinessProfile = {
   defaultAdvancePercentage: 50,
   defaultGstRate: 0,
   defaultValidityDays: 15,
-  defaultTerms: DEFAULT_TERMS_BY_LANG.mr,
+  defaultTerms: [],
   quotePrefix: 'QT-',
   nextQuoteSequence: 1,
   headerTemplateId: 't1',
@@ -100,9 +100,18 @@ export const useProfileStore = create<ProfileState>((set, get) => ({
           gstin: storedFields.gstin ?? defFields.gstin,
           tagline: storedFields.tagline ?? defFields.tagline,
         };
+        // If stored defaultTerms only has legacy automatic defaults, purge them to []
+        const allLegacyDefaults = Object.values(DEFAULT_TERMS_BY_LANG).flat();
+        let cleanedTerms = stored.defaultTerms || [];
+        if (cleanedTerms.length > 0 && cleanedTerms.every((term) => allLegacyDefaults.includes(term))) {
+          cleanedTerms = [];
+          await db.businessProfile.update('primary_profile', { defaultTerms: [] });
+        }
+
         const merged: BusinessProfile = {
           ...DEFAULT_BUSINESS_PROFILE,
           ...stored,
+          defaultTerms: cleanedTerms,
           headerFields: mergedFields,
         };
         set({ profile: merged, isLoading: false });
