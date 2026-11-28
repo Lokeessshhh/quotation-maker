@@ -62,6 +62,7 @@ This document tracks all production audit findings, severity classifications, ro
 | Real PDF generation at 300 DPI | **TESTED** | Rendered all 6 templates x 3 colors x 4 languages to PNG via MuPDF. Zero solo pipes, zero NaN/undefined. |
 | Offline cold boot & PWA cache | **TESTED** | Context offline mode (`context.setOffline(true)`) verifies precached fonts, routes, and client-side PDF generation. |
 | Profile toggles shape (capsule vs round) | **TESTED** | Fixed `min-h-[44px]` override on toggle track. Verified 44x24 capsule aspect ratio (1.83) via `proof_profile_capsule_toggles.png`. |
+| Automatic default terms removed | **TESTED** | Initialized terms as empty `[]`, omitted terms box on PDF when empty, auto-purged legacy terms, verified via `proof_profile_empty_terms.png`. |
 | Update quotation in-place & version archive | **TESTED** | Archived version snapshots in Dexie, enabled editing same quotation without duplicates via `proof_update_dash_with_prev_versions.png`. |
 | Delete quotation from card and builder | **TESTED** | Added delete action with modal confirmation, verified atomic DB removal via `proof_update_after_delete.png`. |
 | All placeholders multilingual parity | **TESTED** | Verified translated placeholders across Profile and Builder in EN, HI, MR, and Hinglish via proof screenshots. |
